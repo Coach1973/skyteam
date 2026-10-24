@@ -24,6 +24,7 @@ body{background:var(--bg)}.wrap{width:min(1460px,calc(100% - 96px))}.nav{backgro
 /* 10/25 照片牆改放前 24 位：一排 8 張、三排，不再讓最後兩張放大 */
 .portrait-wall{grid-template-columns:repeat(8,minmax(0,1fr))}.wall-tile:nth-last-child(-n+2){grid-column:auto}
 @media(max-width:900px){.portrait-wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){nav a[href="invite/"]{display:none}}
 </style></head><body>
 <a class="skip" href="#directory">跳至顧問名錄</a>
 <header class="nav"><div class="wrap nav-inner"><a href="#top" class="brand" aria-label="人才軍火庫首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>人才軍火庫</a><nav aria-label="主選單"><a href="#about">天團理念</a><a href="invite/">邀請函</a><a class="nav-action" href="#directory">探索顧問陣容 ↗</a></nav></div></header>
