@@ -443,13 +443,25 @@
   var ITEM = {arsenal: '加入人才軍火庫', team: '成為顧問師天團'};
   var $ = function(id){ return document.getElementById(id); };
 
-  /* 天團人像牆：前 24 位，點照片直接開個人品牌頁 */
-  var PEOPLE = [{"n":"曾志雄","r":"傑飛特科技創辦人・成大資工博士","u":"https://event.bymyway.com/curated/scott-dr/","i":"img/invite/01.webp"},{"n":"朱元中","r":"天下顧問執行長・ESG 顧問","u":"https://event.bymyway.com/curated/patrick-chu/","i":"img/invite/02.webp"},{"n":"蘇秦","r":"AI 創意教學專家","u":"https://event.bymyway.com/curated/suchin/","i":"img/invite/03.webp"},{"n":"余尚恩","r":"國立屏東科技大學助理教授","u":"https://event.bymyway.com/curated/yu-shang-en/","i":"img/invite/04.webp"},{"n":"李忠儒","r":"戀家小舖創辦人・董事長","u":"https://event.bymyway.com/curated/lovingfamily/","i":"img/invite/05.webp"},{"n":"王夏儷","r":"EZ Player 執行長・音樂總監","u":"https://event.bymyway.com/curated/wang-xiali/","i":"img/invite/06.webp"},{"n":"連啓佑","r":"將能數位行銷執行長","u":"https://event.bymyway.com/curated/lianchiyu/","i":"img/invite/07.webp"},{"n":"孫林宏証","r":"智學方舟・教學進化學院創辦人","u":"https://event.bymyway.com/curated/drsoonlin/","i":"img/invite/08.webp"},{"n":"張麗蝶","r":"T1 科技・元照科技照明董事長","u":"https://event.bymyway.com/curated/lidie/","i":"img/invite/09.webp"},{"n":"顧瀚鈞","r":"宏富科技投資顧問創辦人","u":"https://event.bymyway.com/curated/jacky-brand/","i":"img/invite/10.webp"},{"n":"林家旭","r":"台灣形象設計發展協會理事長","u":"https://event.bymyway.com/curated/charles-lin/","i":"img/invite/11.webp"},{"n":"陳淑玲","r":"CBMC 高雄一分會會長","u":"https://event.bymyway.com/curated/angel-sister/","i":"img/invite/12.webp"},{"n":"施正益","r":"彰化縣網路購物服務人員職業工會理事長","u":"https://event.bymyway.com/curated/shi-zheng-yi/","i":"img/invite/13.webp"},{"n":"邱裕榮","r":"才榮數位總經理・AI 傳道學院創辦人","u":"https://event.bymyway.com/curated/qiu-yurong/","i":"img/invite/14.webp"},{"n":"鄒昆廷","r":"朋昶數位・數位轉型協理","u":"https://event.bymyway.com/curated/kunting/","i":"img/invite/15.webp"},{"n":"Lavi","r":"荷緻形象創辦人・國際形象顧問","u":"https://lavisiontw.com/","i":"img/invite/16.webp"},{"n":"黃國彰","r":"跨領域能源發明人","u":"https://event.bymyway.com/curated/inventor/","i":"img/invite/17.webp"},{"n":"楊仁豪","r":"聖橋國際專利商標事務所・第二代主持人","u":"https://event.bymyway.com/curated/sbip/","i":"img/invite/18.webp"},{"n":"邱南寅","r":"龍益宗教文物總經理・小南雕刻主理人","u":"https://event.bymyway.com/curated/xiaonan/","i":"img/invite/19.webp"},{"n":"陳佩君","r":"鋼琴家・音樂教育家","u":"https://event.bymyway.com/curated/peipei/","i":"img/invite/20.webp"},{"n":"楊在珍","r":"信望愛全方位幸福學苑創辦人","u":"https://event.bymyway.com/curated/yang-zai-zhen/","i":"img/invite/21.webp"},{"n":"謝緯翔","r":"方碩方顧問創辦人・執行長","u":"https://event.bymyway.com/curated/xie-wei-xiang/","i":"img/invite/22.webp"},{"n":"許朝竣","r":"百聖廣告設計工程・主理人","u":"https://event.bymyway.com/curated/bai-sheng/","i":"img/invite/23.webp"},{"n":"傅恩平","r":"榮益齋有限公司・商務英漢通譯","u":"https://event.bymyway.com/curated/fu-en-ping/","i":"img/invite/24.webp"}];
-  $('faces').innerHTML = PEOPLE.map(function(p){
-    var img = '<img src="../' + p.i + '" alt="' + p.n + '" loading="lazy" width="320" height="400">';
-    return p.u ? '<a href="' + p.u + '" target="_blank" rel="noopener" title="' + p.n + '｜' + p.r + '">' + img + '</a>'
-               : '<a title="' + p.n + '">' + img + '</a>';
-  }).join('');
+  /* 天團人像牆：跟人才軍火庫首頁同步——取首頁前 32 位（roster.json），依點擊數由高到低、同分照原順序，取前 24 位。
+     名單與縮圖由 workspace/scripts/skyteam_build_invite_roster.py 從首頁產生；抓不到排名就照原順序。 */
+  function drawFaces(list){
+    $('faces').innerHTML = list.slice(0, 24).map(function(p){
+      var img = '<img src="../' + p.i + '" alt="' + p.n + '" loading="lazy" width="320" height="400">';
+      return p.u ? '<a href="' + p.u + '" target="_blank" rel="noopener" title="' + p.n + '｜' + p.r + '">' + img + '</a>'
+                 : '<a title="' + p.n + '">' + img + '</a>';
+    }).join('');
+  }
+  fetch('../roster.json').then(function(r){ return r.json(); }).then(function(all){
+    all = all.filter(function(p){ return p.i; });
+    drawFaces(all);
+    return fetch('/api/skyteam/ranking').then(function(r){ return r.json(); }).then(function(s){
+      var c = s.clicks || {};
+      drawFaces(all.map(function(d, i){ return {d: d, i: i}; })
+        .sort(function(a, b){ return (c[b.d.n] || 0) - (c[a.d.n] || 0) || a.i - b.i; })
+        .map(function(x){ return x.d; }));
+    });
+  }).catch(function(){});
 
   /* 收到邀請：網址帶 ?from=邀請人&as=arsenal|team */
   var q = new URLSearchParams(location.search);
