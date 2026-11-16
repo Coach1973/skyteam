@@ -53,5 +53,5 @@ $('#portrait-wall').addEventListener('auxclick',e=>{const t=e.target.closest('.w
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-profile]');if(b)trackClick(experts[+b.dataset.profile].name)});
 try{fetch('/api/skyteam/visit',{method:'POST'}).then(r=>r.json()).then(s=>{$('#visit-num').textContent=s.views.toLocaleString('en-US');const c=s.clicks||{};const front=experts.slice(0,FRONT).map((d,i)=>({d,i})).sort((a,b)=>(c[b.d.name]||0)-(c[a.d.name]||0)||a.i-b.i).map(x=>x.d);if(front.some((d,i)=>d!==experts[i])){experts.splice(0,FRONT,...front);renderWall();render()}}).catch(()=>{})}catch(e){}
 </script>
-<script async src="https://event.bymyway.com/static/concierge.js?v=20261117b" data-site="skyteam"></script>
+<script async src="https://event.bymyway.com/static/concierge.js?v=20261117c" data-site="skyteam"></script>
 </body></html>
