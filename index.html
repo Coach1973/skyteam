@@ -54,5 +54,5 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-profile]
 try{fetch('/api/skyteam/visit',{method:'POST'}).then(r=>r.json()).then(s=>{$('#visit-num').textContent=s.views.toLocaleString('en-US');const c=s.clicks||{};const front=experts.slice(0,FRONT).map((d,i)=>({d,i})).sort((a,b)=>(c[b.d.name]||0)-(c[a.d.name]||0)||a.i-b.i).map(x=>x.d);if(front.some((d,i)=>d!==experts[i])){experts.splice(0,FRONT,...front);renderWall();render()}}).catch(()=>{})}catch(e){}
 </script>
 <script async src="https://dotagentos.ai/widget.js" data-widget="e312b2a2-c405-4f03-a4e0-4db0ad2c7577"></script>
-<script async src="https://event.bymyway.com/static/concierge.js" data-site="skyteam" data-side="left"></script>
+<script async src="https://event.bymyway.com/static/concierge.js?v=20261116b" data-site="skyteam" data-side="left"></script>
 </body></html>
